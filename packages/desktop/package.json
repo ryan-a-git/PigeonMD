@@ -1,0 +1,46 @@
+{
+  "name": "@pigeonmd/desktop",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "version": "0.0.1-alpha.1",
+  "description": "PigeonMD desktop app (Electron shell around the bundled server + web UI)",
+  "productName": "PigeonMD",
+  "main": "main.cjs",
+  "scripts": {
+    "icon": "node scripts/make-icon.mjs",
+    "dev": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "devDependencies": {
+    "electron": "^44.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "dev.ryan.pigeonmd",
+    "productName": "PigeonMD",
+    "asar": true,
+    "files": [
+      "main.cjs"
+    ],
+    "extraResources": [
+      { "from": "../../LICENSE", "to": "PigeonMD-LICENSE.txt" },
+      { "from": "../../docs/ThirdPartyNotices.txt", "to": "ThirdPartyNotices.txt" },
+      {
+        "from": "../../dist",
+        "to": "app-dist"
+      }
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "mac": {
+      "notarize": false,
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.icns",
+      "target": [
+        { "target": "dmg", "arch": ["arm64"] },
+        { "target": "zip", "arch": ["arm64"] }
+      ]
+    }
+  }
+}

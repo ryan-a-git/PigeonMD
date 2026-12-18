@@ -1,0 +1,59 @@
+{
+  "name": "pigeonmd",
+  "version": "0.0.1-alpha.1",
+  "description": "Manage Markdown skills and instructions for Claude Code, Codex, Cursor and other coding agents.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "repository": "github:ryan-a-git/PigeonMD",
+  "homepage": "https://github.com/ryan-a-git/PigeonMD#readme",
+  "bugs": "https://github.com/ryan-a-git/PigeonMD/issues",
+  "author": "ryan-a-git",
+  "bin": {
+    "pigeonmd": "dist/cli.mjs"
+  },
+  "files": [
+    "dist/",
+    "docs/pigeonmd.png",
+    "docs/ThirdPartyNotices.txt",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": [
+    "skills",
+    "ai",
+    "agents",
+    "claude",
+    "cursor",
+    "codex",
+    "cli",
+    "sync",
+    "prompt-engineering"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"PIGEONMD_DEV_WEB=http://localhost:5173 pnpm --filter @pigeonmd/server dev\" \"pnpm --filter @pigeonmd/web dev\"",
+    "dev:api": "pnpm --filter @pigeonmd/server dev",
+    "dev:web": "pnpm --filter @pigeonmd/web dev",
+    "serve": "pnpm --filter @pigeonmd/server start",
+    "serve:dist": "node dist/cli.mjs serve",
+    "init": "tsx packages/server/src/cli.ts init",
+    "sync": "tsx packages/server/src/cli.ts sync --yes",
+    "doctor": "tsx packages/server/src/cli.ts doctor",
+    "build": "pnpm --filter @pigeonmd/web build && pnpm -r --filter '!@pigeonmd/web' typecheck && node scripts/build-dist.mjs",
+    "build:dist": "node scripts/build-dist.mjs",
+    "desktop": "pnpm --filter @pigeonmd/desktop dev",
+    "desktop:dist": "pnpm build:dist && pnpm --filter @pigeonmd/desktop dist",
+    "test": "pnpm -r --filter '!@pigeonmd/web' test",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm --filter @pigeonmd/web lint",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "devDependencies": {
+    "concurrently": "10.0.5",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ *
+ * PigeonMD web — standard shadcn/ui theming (neutral, light only)
+ * ------------------------------------------------------------------ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* thin, quiet scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------------ *
+ * CodeMirror — tinted to the shadcn panel via CSS (no theme deps)
+ * ------------------------------------------------------------------ */
+
+.skillcm .cm-editor {
+  background: transparent;
+  height: 100%;
+}
+.skillcm .cm-editor.cm-focused {
+  outline: none;
+}
+.skillcm .cm-scroller {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.skillcm .cm-gutters {
+  background: transparent;
+  border-right: 1px solid var(--color-border);
+  color: var(--color-muted-foreground);
+}
+.skillcm .cm-activeLine {
+  background: color-mix(in oklch, var(--color-muted-foreground) 8%, transparent);
+}
+.skillcm .cm-activeLineGutter {
+  background: color-mix(in oklch, var(--color-muted-foreground) 7%, transparent);
+  color: var(--color-foreground);
+}
+.skillcm .cm-content {
+  caret-color: var(--color-foreground);
+}
+.skillcm .cm-cursor,
+.skillcm .cm-dropCursor {
+  border-left-color: var(--color-foreground);
+}
+.skillcm .cm-selectionBackground,
+.skillcm.cm-focused .cm-selectionBackground {
+  background: color-mix(in oklch, var(--color-foreground) 14%, transparent) !important;
+}
+
+/* markdown structure — headings and links emphasized in ink */
+.skillcm .cm-heading,
+.skillcm .cm-header,
+.skillcm .cm-header-1,
+.skillcm .cm-header-2,
+.skillcm .cm-header-3,
+.skillcm .cm-header-4,
+.skillcm .cm-header-5,
+.skillcm .cm-header-6 {
+  color: var(--color-foreground);
+  font-weight: 600;
+}
+.skillcm .cm-link {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+.skillcm .cm-url {
+  color: var(--color-muted-foreground);
+}
+.skillcm .cm-quote,
+.skillcm .cm-quote-1,
+.skillcm .cm-quote-2 {
+  color: var(--color-muted-foreground);
+}
+
+/* ------------------------------------------------------------------ *
+ * motion kill — everything renders instantly, nothing ever moves
+ * ------------------------------------------------------------------ */
+*,
+::before,
+::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Reserve only the macOS traffic-light strip for dragging. */
+[data-mac-window] {
+  --title-strip: 36px;
+}
+
+[data-mac-window]::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--title-strip);
+  -webkit-app-region: drag;
+}
+
+[data-title-hover] [data-mac-window]::before {
+  background-color: rgb(0 0 0 / 10%);
+}
+
+[data-mac-window] > aside {
+  padding-top: var(--title-strip);
+}
+
+[data-mac-window] > main {
+  margin-top: var(--title-strip);
+}
+
+[data-mac-window] > main > div {
+  padding-top: 4px;
+}
