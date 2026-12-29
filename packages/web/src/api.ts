@@ -17,6 +17,9 @@ export function errorMessage(e: unknown): string {
   return String(e)
 }
 
+/** Reads that take longer than this are treated as hung so the page can show an error and retry. */
+const READ_TIMEOUT_MS = 20_000
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   let res: Response
   try {
@@ -24,8 +27,13 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
       method,
       headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      // Only reads get a timeout: writes (sync, git push) can legitimately run long.
+      signal: method === 'GET' ? AbortSignal.timeout(READ_TIMEOUT_MS) : undefined,
     })
-  } catch {
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'TimeoutError') {
+      throw new ApiError(0, `PigeonMD server did not answer within ${READ_TIMEOUT_MS / 1000}s`)
+    }
     throw new ApiError(0, 'cannot reach PigeonMD server — is it running on 127.0.0.1:4747?')
   }
 
